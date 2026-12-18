@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+    <style>
+        body {
+            background: rgba(0,0,0,0.7)
+            url("https://www.pixelstalk.net/wp-content/uploads/2016/08/Food-Wallpapers-HD-For-Desktop.jpg")
+            center center fixed;
+            background-size: cover;
+            background-blend-mode: darken;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            color: white;
+            text-align: center;
+        }
+
+        .box {
+            background: rgba(0,0,0,0.8);
+            border: 2px solid rgb(174, 0, 255);
+            border-radius: 10px;
+            padding: 30px;
+            width: 400px;
+            margin: 120px auto;
+        }
+
+        h2 {
+            color: rgb(174, 0, 255);
+        }
+
+        .result {
+            font-size: 26px;
+            color: lime;
+            margin-top: 20px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            background: rgb(174, 0, 255);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+
+        a:hover {
+            background: rgb(174, 0, 255);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>Food Delivery Time Prediction</h2>
+
+        {% if result %}
+            <div class="result">
+                Estimated Delivery Time: <b>{{ result }}</b> minutes
+            </div>
+        {% else %}
+            <div class="result" style="color: orange;">
+                No prediction yet. Please submit the form.
+            </div>
+        {% endif %}
+
+        <a href="/">Go Back</a>
+    </div>
+
+</body>
+</html>
